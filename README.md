@@ -54,80 +54,6 @@ Uygulama çalıştıktan sonra otomatik dokümantasyona erişebilirsiniz:
 - Swagger UI: `http://127.0.0.1:8000/docs`
 - ReDoc: `http://127.0.0.1:8000/redoc`
 
-## Endpoints
-
-### Kitap İşlemleri
-
-#### Kitap Ekleme
-```http
-POST /books
-Content-Type: application/json
-
-{
-  "title": "1984",
-  "author": "George Orwell",
-  "year": 1949
-}
-```
-
-#### Tüm Kitapları Listeleme
-```http
-GET /books
-```
-
-#### Tek Kitap Getirme
-```http
-GET /books/{book_id}
-```
-
-#### Kitap Güncelleme
-```http
-PATCH /books/{book_id}
-Content-Type: application/json
-
-{
-  "title": "Animal Farm",
-  "author": "George Orwell"
-}
-```
-
-#### Kitap Arama
-```http
-GET /search?title=1984&author=George%20Orwell&year=1949
-```
-
-### Kullanıcı İşlemleri
-
-#### Kullanıcı Ekleme
-```http
-POST /users
-Content-Type: application/json
-
-{
-  "name": "Ahmet Yılmaz",
-  "email": "ahmet@example.com"
-}
-```
-
-#### Tüm Kullanıcıları Listeleme
-```http
-GET /users
-```
-
-#### Tek Kullanıcı Getirme
-```http
-GET /users/{user_id}
-```
-
-#### Kullanıcının Kitaplarını Listeleme
-```http
-GET /users/{user_id}/books
-```
-
-#### Kitabı Kullanıcıya Atama
-```http
-POST /users/{user_id}/books/{book_id}
-```
 
 ## Proje Yapısı
 
@@ -188,13 +114,6 @@ response = requests.get(f"{BASE_URL}/search?author=Dostoyevski")
 print(response.json())
 ```
 
-## Hata Yönetimi
-
-API, standart HTTP durum kodları kullanır:
-- `200`: Başarılı
-- `400`: Hatalı istek (örn: aynı email ile kayıt)
-- `404`: Bulunamadı
-- `500`: Sunucu hatası
 
 ## Geliştirme Notları
 
@@ -207,13 +126,6 @@ API, standart HTTP durum kodları kullanır:
 
 Bu proje eğitim amaçlıdır ve özgürce kullanılabilir.
 
-## Katkıda Bulunma
-
-1. Projeyi fork edin
-2. Yeni bir branch oluşturun (`git checkout -b feature/yeniOzellik`)
-3. Değişikliklerinizi commit edin (`git commit -am 'Yeni özellik eklendi'`)
-4. Branch'inizi push edin (`git push origin feature/yeniOzellik`)
-5. Pull Request oluşturun
 
 ## İletişim
 
